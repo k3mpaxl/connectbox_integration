@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-03
+
+### Changed
+
+- Tests now use the official `pytest-homeassistant` plugin and run against
+  Home Assistant 2026.12.
+- Fixed the API test that still imported a renamed function and wrapped the
+  lines Ruff flagged, so CI is green again. No change to the integration's
+  behaviour.
+
 ## [1.1.0] - 2026-09-13
 
 ### Added

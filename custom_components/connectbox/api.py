@@ -255,9 +255,14 @@ class ConnectboxApiClient:
             async with asyncio.timeout(TIMEOUT):
                 resp = await session.get(
                     self._base_url,
-                    headers={**_HEADERS, "Referer": f"{self._base_url}/?status_docsis&mid=StatusDocsis"},
+                    headers={
+                        **_HEADERS,
+                        "Referer": f"{self._base_url}/?status_docsis&mid=StatusDocsis",
+                    },
                 )
-                operational = _extract_js_var(await resp.text(), "_ga.modemConnectionStatus")
+                operational = _extract_js_var(
+                    await resp.text(), "_ga.modemConnectionStatus"
+                )
             async with asyncio.timeout(TIMEOUT):
                 await session.get(
                     f"{self._base_url}/?status_docsis&mid=StatusDocsis",
@@ -435,7 +440,8 @@ class ConnectboxApiClient:
         nonce = _extract_js_var(home_html, "currentSessionId")
         if not salt or not iv or not nonce:
             raise ConnectboxConnectionError(
-                "Could not find login encryption parameters on the Connectbox login page"
+                "Could not find login encryption parameters "
+                "on the Connectbox login page"
             )
 
         key = hashlib.pbkdf2_hmac(
@@ -448,7 +454,9 @@ class ConnectboxApiClient:
                 bytes.fromhex(iv), js_data.encode("utf-8"), b"loginPassword"
             )
         except Exception as err:
-            raise ConnectboxConnectionError(f"Failed to encrypt login payload: {err}") from err
+            raise ConnectboxConnectionError(
+                f"Failed to encrypt login payload: {err}"
+            ) from err
 
         try:
             async with asyncio.timeout(TIMEOUT):
@@ -484,7 +492,9 @@ class ConnectboxApiClient:
                 "failed attempts"
             )
         if status != "Default" and "Match" not in status:
-            raise ConnectboxAuthenticationError("Invalid credentials for the Connectbox")
+            raise ConnectboxAuthenticationError(
+                "Invalid credentials for the Connectbox"
+            )
         if status == "Default":
             LOGGER.info(
                 "Connectbox still uses its default admin password; "

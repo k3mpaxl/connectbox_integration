@@ -13,9 +13,11 @@ from custom_components.connectbox.api import (
     ConnectboxConnectionError,
     ConnectboxTimeoutError,
     DocsisStatus,
-    _parse_docsis_data,
     _parse_value,
     _pbkdf2_hash,
+)
+from custom_components.connectbox.api import (
+    _parse_docsis_data_compal as _parse_docsis_data,
 )
 
 # ------------------------------------------------------------------
